@@ -160,8 +160,8 @@ RUN apt-get update && \
         /tmp/noske_files/*.deb && \
     rm -rf /var/lib/apt/lists/* /tmp/noske_files
 
-## Enable apache CGI and mod_rewrite
-RUN a2enmod cgi rewrite shib
+## Enable apache CGI and mod_rewrite + set error log to stderr
+RUN a2enmod cgi rewrite shib && sed -i 's|^ErrorLog .*|ErrorLog /dev/stderr|' /etc/apache2/apache2.conf
 
 ## Copy config files (These files contain placeholders replaced in entrypoint.sh according to environment variables)
 COPY conf/*.sh /usr/bin/

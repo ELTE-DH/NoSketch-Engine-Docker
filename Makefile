@@ -5,6 +5,7 @@ CONTAINER_NAME?=noske
 CORPORA_DIR?=$$(pwd)/corpora
 SERVER_NAME?=https://sketchengine.company.com/
 SERVER_ALIAS?=sketchengine.company.com
+BASE_PATH?=""  # E.g. /mynoske
 CITATION_LINK?=https://github.com/elte-dh/NoSketch-Engine-Docker
 
 
@@ -50,8 +51,8 @@ run:
 	docker run -d --rm --name $(CONTAINER_NAME) -p$(PORT):80 --mount type=bind,src=$(CORPORA_DIR),dst=/corpora \
      -e SERVER_NAME="$(SERVER_NAME)" -e SERVER_ALIAS="$(SERVER_ALIAS)" -e CITATION_LINK="$(CITATION_LINK)" \
      -e HTACCESS="$$HTACCESS" -e HTPASSWD="$$HTPASSWD" -e PRIVATE_KEY="$$PRIVATE_KEY" -e PUBLIC_KEY="$$PUBLIC_KEY" \
-     $(IMAGE_NAME)
-	@echo 'URL: http://localhost:$(PORT)/'
+     -e BASE_PATH="$$BASE_PATH" $(IMAGE_NAME)
+	@echo 'URL: http://localhost:$(PORT)/$(patsubst /%,%,$(BASE_PATH))'
 .PHONY: run
 
 
@@ -77,7 +78,7 @@ execute:
 	docker run --rm -it --mount type=bind,src=$(CORPORA_DIR),dst=/corpora -e FORCE_RECOMPILE="$(FORCE_RECOMPILE)" \
      -e SERVER_NAME="$(SERVER_NAME)" -e SERVER_ALIAS="$(SERVER_ALIAS)" -e CITATION_LINK="$(CITATION_LINK)" \
      -e HTACCESS="$$HTACCESS" -e HTPASSWD="$$HTPASSWD" -e PRIVATE_KEY="$$PRIVATE_KEY" -e PUBLIC_KEY="$$PUBLIC_KEY" \
-     $(IMAGE_NAME) $(CMD)
+     -e BASE_PATH="$$BASE_PATH" $(IMAGE_NAME) $(CMD)
 .PHONY: execute
 
 

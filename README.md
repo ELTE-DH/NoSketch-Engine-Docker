@@ -111,6 +111,8 @@ By default,
    (mandatory for [`docker-compose.yml`](docker-compose.yml)),
 - the server alias required for Let's Encrypt and/or Shibboleth (`SERVER_ALIAS`) is `sketchengine.company.com`
    (mandatory for [`docker-compose.yml`](docker-compose.yml)),
+- the base path (`BASE_PATH`) is `""`
+   (e.g. for "/mynoske", mandatory for [`docker-compose.yml`](docker-compose.yml)),
 - the e-mail address required by Let's Encrypt (`LETS_ENCRYPT_EMAIL`) is not set (mandatory for Let's Encrypt and
    [`docker-compose.yml`](docker-compose.yml)),
 - the self-signed public and private keys (`PUBLIC_KEY`, `PRIVATE_KEY`) are loaded from
@@ -124,9 +126,9 @@ If there is a need to change these, set them as environment variables (e.g. `exp
  or supplement `make` commands with the appropriate values (e.g. `make run PORT=8080`).
 
 E.g. `export IMAGE_NAME=myimage:latest; make build` build an image called `myimage:latest`; and
-`make run IMAGE_NAME=myimage:latest CONTAINER_NAME=mycontainer PORT=12345` launches the image called `myimage:latest` in a container
+`make run IMAGE_NAME=myimage:latest CONTAINER_NAME=mycontainer PORT=12345 BASE_PATH="/mynoske"` launches the image called `myimage:latest` in a container
  called `mycontainer` which will use port `12345`.
-In the latter case the system will be available at `http://SERVER_NAME:12345/`.
+In the latter case the system will be available at `http://SERVER_NAME:12345/mynoske`.
 
 See the table below on which `make` command accepts which parameter:
 
@@ -146,7 +148,7 @@ See the table below on which `make` command accepts which parameter:
 
 - The Other Variables are
     - `CITATION_LINK`
-    - `SERVER_NAME` and `SERVER_ALIAS`
+    - `SERVER_NAME`, `SERVER_ALIAS` and `BASE_PATH`
     - `PUBLIC_KEY` and `PRIVATE_KEY`
     - `HTACCESS` and `HTPASSWD`
 - `LETS_ENCRYPT_EMAIL` variable is only used in `docker-compose.yml`

@@ -37,6 +37,7 @@ services:
     environment:
       SERVER_NAME: "${SERVER_NAME:? Please set SERVER_NAME environment variable!}"
       SERVER_ALIAS: "${SERVER_ALIAS:? Please set SERVER_ALIAS environment variable!}"
+      BASE_PATH: "${BASE_PATH? Please set BASE_PATH environment variable!}"
       CITATION_LINK: "${CITATION_LINK:-https://github.com/elte-dh/NoSketch-Engine-Docker}"
       PRIVATE_KEY: "${PRIVATE_KEY? Please use export PRIVATE_KEY=$(cat secrets/sp.for.eduid.service.hu-key.crt) or set it as empty!}"
       PUBLIC_KEY: "${PUBLIC_KEY? Please use export PUBLIC_KEY=$(cat secrets/sp.for.eduid.service.hu-cert.crt) or set it as empty!}"
